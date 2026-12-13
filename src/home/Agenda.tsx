@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { aSuZona, diferencia, nombreZona, type Day, type Slot } from './agendaZona'
-import { HORIZONTE_TXT, leerFormulario, leerUrl, type Errores } from './agendaForm'
+import { avisoMinimo, presupuestoInsuficiente, HORIZONTE_TXT, leerFormulario, leerUrl, type Errores } from './agendaForm'
 import { CamposReserva, Compromiso, LegalReserva } from './CamposReserva'
 import { Arrow, WA_URL, WaIcon } from './ui'
 
@@ -114,7 +114,7 @@ export default function Agenda() {
     const { data, errs: bad, ok } = leerFormulario(new FormData(e.currentTarget))
     setErrs(bad)
     if (!ok) {
-      setNotice('Te falta algún dato (en rojo). Todos son obligatorios salvo Instagram y la web.')
+      setNotice(presupuestoInsuficiente(data.presupuesto) ? avisoMinimo(data.pais) : 'Te falta algún dato (en rojo). Todos son obligatorios salvo Instagram y la web.')
       return
     }
     setSending(true)

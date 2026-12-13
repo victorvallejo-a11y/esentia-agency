@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { aSuZona, diferencia, nombreZona, type Day, type Slot } from '@/home/agendaZona'
-import { HORIZONTE_TXT, leerFormulario, leerUrl, type Errores } from '@/home/agendaForm'
+import { avisoMinimo, presupuestoInsuficiente, HORIZONTE_TXT, leerFormulario, leerUrl, type Errores } from '@/home/agendaForm'
 import { CamposReserva, Compromiso, LegalReserva } from '@/home/CamposReserva'
 import { WA_URL } from '@/home/ui'
 
@@ -152,7 +152,7 @@ export default function ReservaClient() {
     const { data, errs: bad, ok } = leerFormulario(new FormData(e.currentTarget))
     setErrs(bad)
     if (!ok) {
-      setNotice('Te falta algún dato (en rojo). Todos son obligatorios salvo Instagram y la web.')
+      setNotice(presupuestoInsuficiente(data.presupuesto) ? avisoMinimo(data.pais) : 'Te falta algún dato (en rojo). Todos son obligatorios salvo Instagram y la web.')
       requestAnimationFrame(() => {
         const el = document.querySelector<HTMLElement>('.rv .err, .rv .err input')
         el?.scrollIntoView({ block: 'center', behavior: 'smooth' })

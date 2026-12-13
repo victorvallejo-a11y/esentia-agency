@@ -74,10 +74,13 @@ export const cifraValida = (t: string) => /[1-9]/.test(t)
 // 23-nov (consejo de Alberto): mínimo más alto y tramos más anchos. Un tramo estrecho (2.000–4.000) ancla al suelo: casi todos marcaban el más bajo.
 export const tramosPresupuesto = (s: string) => [`Menos de 3.500 ${s}`, `3.500 – 7.000 ${s}`, `7.000 – 11.000 ${s}`, `Más de 11.000 ${s}`]
 /** Tramos anteriores: se siguen aceptando por si alguien tiene abierta la página antigua al enviar. No se muestran. */
-const tramosAntiguos = (s: string) => [`Menos de 2.000 ${s}`, `2.000 – 4.000 ${s}`, `4.000 – 6.000 ${s}`, `6.000 – 10.000 ${s}`, `Más de 10.000 ${s}`]
+const tramosAntiguos = (s: string) => [`4.000 – 6.000 ${s}`, `6.000 – 10.000 ${s}`, `Más de 10.000 ${s}`]
 /** Euros en España y la zona euro; dólares en el resto (mismos números, sin conversión). */
 export const monedaPorPais = (pais: string) => (['España', 'Portugal', 'Francia', 'Italia', 'Alemania'].includes(pais) ? '€' : '$')
-export const presupuestoValido = (v: string) => ['€', '$'].some((s) => tramosPresupuesto(s).includes(v) || tramosAntiguos(s).includes(v))
+// 13-dic (Víctor): por debajo de 3.500 no se puede reservar. El primer tramo se sigue mostrando para que lo diga y vea el aviso, pero no vale para enviar.
+export const presupuestoInsuficiente = (v: string) => ['€', '$'].some((s) => v === tramosPresupuesto(s)[0] || v === `Menos de 2.000 ${s}` || v === `2.000 – 4.000 ${s}`)
+export const avisoMinimo = (pais: string) => `Revisa el presupuesto: los proyectos empiezan en 3.500 ${monedaPorPais(pais)}, así que por debajo de esa cifra no puedo reservarte la llamada.`
+export const presupuestoValido = (v: string) => !presupuestoInsuficiente(v) && ['€', '$'].some((s) => tramosPresupuesto(s).includes(v) || tramosAntiguos(s).includes(v))
 
 export const HORIZONTE_TXT = 'Abro los próximos 3 días hábiles. Si ninguno te encaja, escríbeme por Instagram o WhatsApp.'
 
